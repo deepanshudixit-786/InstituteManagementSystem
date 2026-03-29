@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<title>Student Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+margin:0;
+}
+
+.header{
+background:#2a5298;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+.container{
+padding:30px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:8px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card h3{
+margin-top:0;
+color:#2a5298;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+<h2>Student Dashboard</h2>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h3>Student Information</h3>
+
+<p><b>Name:</b> <span th:text="${student.username}"></span></p>
+<p><b>Course:</b> <span th:text="${student.course}"></span></p>
+
+</div>
+
+<div class="card">
+<h3>Fee Details</h3>
+
+<p><b>Fee Paid:</b> ₹ <span th:text="${student.feePaid}"></span></p>
+<p><b>Pending Fee:</b> ₹ <span th:text="${student.feePending}"></span></p>
+
+</div>
+
+<div class="card">
+<h3>Subjects</h3>
+
+<ul>
+<li>Mathematics</li>
+<li>Programming in Java</li>
+<li>Database Management System</li>
+<li>Software Engineering</li>
+</ul>
+
+</div>
+
+</div>
+
+</body>
+</html>

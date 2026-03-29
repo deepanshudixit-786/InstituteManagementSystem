@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Student Queries</title>
+    <style>
+        body { font-family: Arial; padding: 30px; background: #f4f6f9; }
+        h2 { text-align: center; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background: #007bff;
+            color: white;
+        }
+        a {
+            text-decoration: none;
+            padding: 6px 10px;
+            background: red;
+            color: white;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Student Queries</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Message</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="q : ${queries}">
+        <td th:text="${q.id}"></td>
+        <td th:text="${q.name}"></td>
+        <td th:text="${q.email}"></td>
+        <td th:text="${q.phone}"></td>
+        <td th:text="${q.message}"></td>
+        <td>
+            <a th:href="@{/admin/delete/{id}(id=${q.id})}">Delete</a>
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>
